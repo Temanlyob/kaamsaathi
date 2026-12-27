@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KaamSaathi helps you with everyday money, student, career and household calculations using free, simple online tools.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>KaamSaathi — Everyday problems, one simple solution</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="KaamSaathi home"><span class="brand-mark">K</span> KaamSaathi</a>
+    <nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+    <a class="header-cta" href="#tools">Explore tools</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR EVERYDAY DIGITAL SAATHI</span>
+        <h1>Small problems.<br><span>Simple solutions.</span></h1>
+        <p>Useful, free online tools for money, studies, career and everyday life. No app installation. No complicated steps.</p>
+        <a class="primary-btn" href="#tools">Explore free tools <span>→</span></a>
+        <div class="trust-line"><span>✓ Free to use</span><span>✓ Mobile friendly</span><span>✓ No sign-up</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of everyday digital tools">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card card-money"><span>₹</span><b>Money</b><small>Plan smarter</small></div>
+        <div class="float-card card-study"><span>✎</span><b>Study</b><small>Learn better</small></div>
+        <div class="float-card card-home"><span>⌂</span><b>Daily life</b><small>Save your time</small></div>
+        <div class="center-mark">K<span>+</span></div>
+      </div>
+    </section>
+
+    <section class="search-section" id="tools">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE TOOLBOX</span><h2>What do you need help with?</h2></div>
+        <span class="tool-count" id="toolCount">6 useful tools</span>
+      </div>
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search a tool... e.g. EMI, percentage, salary" autocomplete="off"></label>
+      <div class="category-row" id="categoryRow">
+        <button class="chip active" data-category="All">All tools</button>
+        <button class="chip" data-category="Money">Money</button>
+        <button class="chip" data-category="Students">Students</button>
+        <button class="chip" data-category="Daily life">Daily life</button>
+      </div>
+      <div class="tool-grid" id="toolGrid">
+        <article class="tool-card" data-category="Money" data-search="emi loan monthly payment interest money">
+          <div class="tool-icon purple">₹</div><span class="tool-tag">MONEY</span><h3>EMI Calculator</h3><p>Estimate monthly loan payments and total interest.</p><button class="text-btn" data-tool="emi">Open calculator →</button>
+        </article>
+        <article class="tool-card" data-category="Students" data-search="percentage marks exam students">
+          <div class="tool-icon orange">％</div><span class="tool-tag">STUDENTS</span><h3>Percentage Calculator</h3><p>Calculate marks percentage in seconds.</p><button class="text-btn" data-tool="percentage">Open calculator →</button>
+        </article>
+        <article class="tool-card" data-category="Money" data-search="monthly budget expenses savings money">
+          <div class="tool-icon green">▤</div><span class="tool-tag">MONEY</span><h3>Monthly Budget Planner</h3><p>See how much remains after your expenses.</p><button class="text-btn" data-tool="budget">Open planner →</button>
+        </article>
+        <article class="tool-card" data-category="Daily life" data-search="electricity bill units rate household">
+          <div class="tool-icon blue">ϟ</div><span class="tool-tag">DAILY LIFE</span><h3>Electricity Cost Estimator</h3><p>Estimate electricity cost from units and rate.</p><button class="text-btn" data-tool="electricity">Open estimator →</button>
+        </article>
+        <article class="tool-card" data-category="Students" data-search="study planner timetable study students">
+          <div class="tool-icon pink">▦</div><span class="tool-tag">STUDENTS</span><h3>Study Session Planner</h3><p>Split your available time across subjects.</p><button class="text-btn" data-tool="study">Open planner →</button>
+        </article>
+        <article class="tool-card" data-category="Daily life" data-search="age date of birth birthday years">
+          <div class="tool-icon yellow">◷</div><span class="tool-tag">DAILY LIFE</span><h3>Age Calculator</h3><p>Calculate your age from your date of birth.</p><button class="text-btn" data-tool="age">Open calculator →</button>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No matching tools found. Try another search.</p>
+    </section>
+
+    <section class="why-section" id="about">
+      <span class="eyebrow">MADE TO BE USEFUL</span><h2>Simple by design. Helpful by purpose.</h2>
+      <div class="benefit-grid">
+        <div><span>01</span><h3>Easy to understand</h3><p>Clear inputs and results without unnecessary complexity.</p></div>
+        <div><span>02</span><h3>Works on your phone</h3><p>Designed for mobile screens as well as desktops.</p></div>
+        <div><span>03</span><h3>Privacy-minded</h3><p>These starter tools calculate in your browser. Your entries are not sent to a server.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">K</span> KaamSaathi</a><p>Everyday problems. One simple solution.</p><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@example.com">Contact</a></div><small>© <span id="year"></span> KaamSaathi. Check important financial and bill estimates against official figures.</small></footer>
+
+  <dialog id="toolDialog">
+    <div class="dialog-head"><div><span class="eyebrow" id="dialogCategory">TOOL</span><h2 id="dialogTitle">Calculator</h2></div><button class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+    <div id="toolForm" class="tool-form"></div>
+    <div id="toolResult" class="result" aria-live="polite"></div>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
